@@ -288,13 +288,16 @@
     if (m.wide) {
       m.focusX = Math.round(Math.max(small ? 24 : 40, w * 0.07));
       m.barY = Math.round(h * (small ? 0.24 : 0.27));
-      m.pvW = Math.round(clamp(w * 0.38, 320, 560));
-      m.pvLeft = w - Math.round(Math.max(20, w * 0.04)) - m.pvW;
-      m.pvTop = Math.max(56, m.barY - 24);
-      m.pvH = Math.max(160, Math.min(580, h - m.pvTop - 60));
-      m.rightLimit = m.pvLeft - 16;
+      // Full-height panel on the right, narrowed where needed so the whole
+      // row of category icons fits to its left (the panel would block clicks).
+      const rowWidth = m.focusX + (cats.length - 1) * (small ? 70 : 84) + m.catSize + 12;
+      m.pvW = Math.round(Math.max(w * 0.42, Math.min(760, w * 0.56, w - rowWidth)));
+      m.pvLeft = w - m.pvW;
+      m.pvTop = 0;
+      m.pvH = h;
+      m.rightLimit = m.pvLeft - 4;
       m.bottomLimit = h - 52;
-      const room = (m.rightLimit - 16 - m.focusX - m.catSize) / Math.max(1, cats.length - 1);
+      const room = (m.rightLimit - 8 - m.focusX - m.catSize) / Math.max(1, cats.length - 1);
       m.catGap = Math.round(clamp(room, small ? 70 : 84, 120));
     } else {
       m.focusX = Math.round(Math.max(18, w * 0.06));
@@ -429,17 +432,6 @@
       void els.pvContent.offsetWidth;
       els.pvContent.classList.remove('is-entering');
     }
-    updateMoreCue();
-    // images (the headshot) can change the height once they load
-    Array.prototype.forEach.call(els.pvContent.querySelectorAll('img'), function (img) {
-      if (!img.complete) img.addEventListener('load', updateMoreCue, { once: true });
-    });
-  }
-
-  // Fade the bottom edge of the preview while there is more to scroll to.
-  function updateMoreCue() {
-    const p = els.preview;
-    p.classList.toggle('has-more', p.scrollTop + p.clientHeight < p.scrollHeight - 4);
   }
 
   let lastAnnounced = '';
@@ -809,9 +801,12 @@
   window.addEventListener('wheel', onWheel, { passive: false });
   window.addEventListener('touchstart', onTouchStart, { passive: true });
   window.addEventListener('touchend', onTouchEnd, { passive: true });
-  window.addEventListener('resize', function () { applyMetrics(); render(); updateMoreCue(); });
+  window.addEventListener('resize', function () { applyMetrics(); render(); });
   els.preview.addEventListener('click', onPreviewClick);
-  els.preview.addEventListener('scroll', updateMoreCue, { passive: true });
+  // While the menu is collapsed for the preview, a click anywhere on it goes back.
+  els.root.addEventListener('click', function (e) {
+    if (state.mode === 'preview' && !e.target.closest('.cat, .item')) exitPreview();
+  });
   els.pvBack.addEventListener('click', function () { exitPreview(); });
 
   // Turn transitions on only after the first layout has been painted.
