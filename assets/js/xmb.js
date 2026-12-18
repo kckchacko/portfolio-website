@@ -102,7 +102,7 @@
       return { kicker: 'Resume · Experience', title: j.role, sub: joinDots([j.org, j.dates, j.location]), body: bullets(j.bullets) };
     },
     school: function (e) {
-      return { kicker: 'Resume · Education', title: e.degree, sub: joinDots([e.school, e.dates]), body: bullets(e.details) };
+      return { kicker: 'Resume · Education', title: e.degree, sub: joinDots([e.school, e.dates, e.location]), body: bullets(e.details) };
     },
     skills: function () {
       return {

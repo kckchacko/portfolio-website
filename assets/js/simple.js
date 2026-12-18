@@ -29,7 +29,7 @@
   const education = P.resume.education.map(function (e) {
     return '<article class="entry">' +
       '<div class="entry-head"><h4>' + esc(e.degree) + ' <span class="at">' + esc(e.school) + '</span></h4>' +
-      '<span class="meta">' + esc(e.dates) + '</span></div>' +
+      '<span class="meta">' + esc(joinDots([e.dates, e.location])) + '</span></div>' +
       bullets(e.details) + '</article>';
   }).join('');
 

@@ -3,75 +3,119 @@
  *   index.html  -> crossbar (handheld-console style) menu
  *   simple.html -> plain, click-through portfolio
  *
- * Edit this file to update the site. Anything marked TODO is placeholder text.
+ * Edit this file to update the site.
  */
 window.PORTFOLIO = {
   name: "Kevin Chacko",
-  role: "Software Engineer", // TODO: your title, or the kind of role you're after
-  location: "City, State", // TODO
+  role: "Software Engineer",
+  location: "San Jose, CA",
   headshot: "assets/images/headshot.jpg",
 
   // Each string is a paragraph. The first one is also the intro line in the simple view.
   about: [
-    "Hi, I'm Kevin. This is placeholder bio text: swap it for a sentence or two about who you are and what you like to build.", // TODO
-    "A second paragraph can cover your background, what you're learning right now, or what you're looking for next." // TODO
+    "Hi, I'm Kevin, a software engineer who builds data pipelines and ML data systems in Python.",
+    "I'm a Data Curation Engineer at Apple (via Ryzen Solutions), where I build ETL pipelines, data-quality checks and curation workflows that improve ML training data. I studied Computer Science & Game Design at UC Santa Cruz, and I'm now working on an MS in Computer Science at Georgia Tech."
   ],
 
   // `icon` is a name from ICONS in assets/js/shared.js.
   links: [
     { label: "GitHub", url: "https://github.com/kckchacko", handle: "github.com/kckchacko", icon: "branch" },
-    { label: "LinkedIn", url: "https://www.linkedin.com/", handle: "linkedin.com/in/your-profile", icon: "idcard" }, // TODO
-    { label: "Email", url: "mailto:hello@example.com", handle: "hello@example.com", icon: "mail" } // TODO
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/kevinchacko17/", handle: "linkedin.com/in/kevinchacko17", icon: "idcard" },
+    { label: "Email", url: "mailto:kckchacko@gmail.com", handle: "kckchacko@gmail.com", icon: "mail" }
   ],
 
   resume: {
-    // TODO: drop a PDF in the repo (e.g. assets/docs/resume.pdf) and put its path here.
+    // Path to a PDF in the repo (e.g. assets/docs/resume.pdf).
     // A "Download Resume" item/button only appears once this is set.
     pdf: "",
 
-    experience: [ // TODO: replace with your real experience
+    experience: [
       {
-        role: "Software Engineer",
-        org: "Company Name",
-        dates: "2024 – Present",
-        location: "City, ST",
+        role: "Data Curation Engineer",
+        org: "Apple Inc. (via Ryzen Solutions)",
+        dates: "Aug 2025 – Present",
+        location: "Cupertino, CA",
         bullets: [
-          "Describe the impact you had, ideally with a number attached.",
-          "Mention the stack, the scale or the team you worked with.",
-          "Keep each bullet to a line or two."
+          "Built and maintained scalable ETL pipelines and data-quality metrics in Python, Airflow, and Pandas.",
+          "Validated daily high-frequency sensor ingests via Python scripts, flagging data anomalies.",
+          "Integrated automated model-evaluation checks and test coverage into CI/CD pipelines using Git and Docker.",
+          "Ran manual and automated curation workflows in Python and SQL to improve ML training data."
         ]
       },
       {
-        role: "Software Engineering Intern",
-        org: "Another Company",
-        dates: "Summer 2023",
-        location: "Remote",
+        role: "Data Curation Engineer",
+        org: "Apple Inc. (via Ryzen Solutions)",
+        dates: "Feb 2023 – Aug 2024",
+        location: "Cupertino, CA",
         bullets: [
-          "Shipped a feature end to end: what it was and who used it.",
-          "Something you automated, sped up or cleaned up."
+          "Automated data ingestion, processing, and annotation with data scientists and lab staff.",
+          "Ran comparative analysis of ML feature performance on curated datasets to improve model quality.",
+          "Developed manual test plans to gather data and validate quality of released products."
         ]
-      }
-    ],
-
-    education: [ // TODO
+      },
       {
-        school: "University Name",
-        degree: "B.S. in Computer Science",
-        dates: "2020 – 2024",
-        details: [
-          "Relevant coursework: Data Structures, Algorithms, Operating Systems",
-          "Clubs, honors or GPA, if you'd like to show them"
+        role: "Data Analyst Intern",
+        org: "Westside Analytics",
+        dates: "Sep 2021 – May 2022",
+        location: "Santa Monica, CA",
+        bullets: [
+          "Built data scrapers to aggregate corporate social-media data with Beautiful Soup.",
+          "Built Django dashboards with a senior analyst to visualize and analyze data.",
+          "Optimized data cleaning and processing through Python scripting."
         ]
       }
     ],
 
-    skills: [ // TODO: add the rest of your toolkit
-      { group: "Languages", items: ["JavaScript", "HTML", "CSS"] },
-      { group: "Tools", items: ["Git", "GitHub Pages", "Jekyll"] }
+    education: [
+      {
+        school: "Georgia Institute of Technology",
+        degree: "MS, Computer Science",
+        dates: "Jan 2025 – June 2027 (Expected)",
+        location: "Remote",
+        details: []
+      },
+      {
+        school: "University of California, Santa Cruz",
+        degree: "BS, Computer Science & Game Design",
+        dates: "Sep 2018 – June 2022",
+        location: "Santa Cruz, CA",
+        details: []
+      }
+    ],
+
+    skills: [
+      { group: "Programming & Scripting", items: ["Python", "Java", "C++", "SQL (MySQL, PostgreSQL)", "Bash"] },
+      { group: "Data Engineering", items: ["Apache Airflow", "Hadoop", "MapReduce", "PySpark", "Jupyter Notebooks"] },
+      { group: "Infrastructure & Deployment", items: ["Docker", "Kubernetes", "AWS (S3, EC2, Lambda)", "CI/CD", "Unix/Linux", "Git"] },
+      { group: "Data Visualization & Analysis", items: ["Plotly", "Matplotlib", "Tableau", "Pandas", "NumPy", "Time Series Analysis", "Exploratory Data Analysis"] }
     ]
   },
 
   projects: [
+    {
+      title: "OCR Model Evaluation ETL",
+      year: "2025",
+      icon: "image",
+      summary: "A modular test harness that benchmarks 5 optical character recognition models on a standardized dataset.",
+      description: [
+        "A Python ETL pipeline handles image processing, inference and result analysis, then compares the models on character- and word-level accuracy.",
+        "It's deployed on AWS (S3, EC2) and also runs locally in Docker on a Linux server."
+      ],
+      tech: ["Python", "Docker", "AWS S3", "AWS EC2", "Linux"],
+      links: []
+    },
+    {
+      title: "Soccer Shot xG Modeling",
+      year: "2025",
+      icon: "chart",
+      summary: "Player analysis and shot prediction with a two-stage Bayesian hurdle model.",
+      description: [
+        "A scalable Python pipeline ingests, cleans and structures event-level match data.",
+        "Engineered features (distance, angle, game state, player role) feed a two-stage Bayesian hurdle model in PyMC that separates player effects from context effects to model shooting tendencies."
+      ],
+      tech: ["Python", "PyMC", "Bayesian modeling"],
+      links: []
+    },
     {
       title: "Crossbar Portfolio",
       year: "2026",
@@ -83,35 +127,6 @@ window.PORTFOLIO = {
       ],
       tech: ["HTML", "CSS", "JavaScript", "Canvas", "Web Audio"],
       links: [{ label: "Source code", url: "https://github.com/kckchacko/portfolio-website", icon: "branch" }]
-    },
-    { // TODO: replace the placeholder projects below
-      title: "Project Two",
-      year: "2025",
-      icon: "code",
-      summary: "One-line pitch: what it does and who it's for.",
-      description: [
-        "A short paragraph on the problem, your approach, and what you'd do differently next time."
-      ],
-      tech: ["Tech A", "Tech B"],
-      links: [{ label: "GitHub", url: "https://github.com/kckchacko", icon: "branch" }]
-    },
-    {
-      title: "Project Three",
-      year: "2025",
-      icon: "folder",
-      summary: "Another project with a clear, specific one-liner.",
-      description: ["What you built, the hardest part, and what you learned."],
-      tech: ["Tech C"],
-      links: []
-    },
-    {
-      title: "Project Four",
-      year: "2024",
-      icon: "image",
-      summary: "A smaller experiment, class project or hackathon entry.",
-      description: ["Screenshots and demo links make these much more convincing."],
-      tech: ["Tech D", "Tech E"],
-      links: []
     }
   ]
 };

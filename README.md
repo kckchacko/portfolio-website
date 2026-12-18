@@ -19,7 +19,7 @@ Each page links to the other ("Simple view" / "Crossbar mode").
 
 ## Editing content
 
-All text lives in **`assets/js/content.js`**, and both pages are built from it. Lines marked `TODO` are placeholders: bio, experience, education, projects, LinkedIn and email. To offer a resume PDF, add the file (for example `assets/docs/resume.pdf`) and set `resume.pdf` to its path; a download item and button then appear.
+All text lives in **`assets/js/content.js`**, and both pages are built from it: bio, links, experience, education, skills and projects. To offer a resume PDF, add the file (for example `assets/docs/resume.pdf`) and set `resume.pdf` to its path; a download item and button then appear.
 
 ## Files
 
