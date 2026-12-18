@@ -5,17 +5,17 @@ This is a website that I will use to display my resume as well as a showcase of 
 
 | Page | What it is |
 | --- | --- |
-| `index.html` | **Crossbar mode**: a handheld-console style menu. A row of category icons scrolls left/right; each category holds a looping (circular) list of items that scrolls up/down. Enter opens a detail panel. |
+| `index.html` | **Crossbar mode**: a handheld-console style menu. A row of category icons scrolls left/right; each category holds a looping (circular) list of items that scrolls up/down. The selected item's details show automatically in a preview pane beside the menu (a bottom sheet on phones). |
 | `simple.html` | **Simple view**: a plain one-page portfolio (resume, projects, contact) for people who just want to click and read. |
 
 Each page links to the other ("Simple view" / "Crossbar mode").
 
 ### Controls (crossbar mode)
 
-- **Keyboard**: ← → change category, ↑ ↓ move through items (the list wraps around), Enter opens, Esc goes back. WASD works too.
-- **Mouse**: scroll wheel moves through items (Shift + wheel changes category), click an icon to jump to it, click the selected item to open it.
-- **Touch**: swipe sideways for categories, up/down for items, tap to open, swipe right on a panel to close it.
-- **Settings** category: switch to the simple view, change the background color (defaults to a color that changes each month), toggle sound effects.
+- **Keyboard**: ← → change category, ↑ ↓ move through items (the list wraps around). The preview updates as you go. Enter runs the item's action (open a link, change a setting) or moves into the preview so you can scroll it and Tab to its links; Esc goes back. WASD works too.
+- **Mouse**: every visible icon is clickable. Click a category icon to jump to it, click an item to select it, and click the selected item again to run its action. The scroll wheel moves through items (Shift + wheel changes category) and scrolls the preview when the pointer is over it.
+- **Touch**: tap or swipe sideways for categories, tap or swipe up/down for items, tap the bottom sheet to expand it, swipe right or use Back to collapse it.
+- **Settings** category: switch to the simple view, change the background color (defaults to a color that changes each month; the swatches in the preview are clickable), toggle sound effects.
 
 ## Editing content
 
@@ -28,7 +28,7 @@ index.html             crossbar mode
 simple.html            simple view
 assets/js/content.js   all portfolio content (edit this)
 assets/js/shared.js    icons, theme colors, helpers used by both pages
-assets/js/xmb.js       crossbar menu: layout, input, panels, background waves
+assets/js/xmb.js       crossbar menu: layout, input, preview pane, background waves
 assets/js/simple.js    renders the simple view
 assets/css/xmb.css     crossbar styles
 assets/css/simple.css  simple view styles
