@@ -211,7 +211,7 @@
       {
         label: 'Settings', icon: 'sliders',
         items: [
-          { title: 'Simple View', sub: 'Switch to the plain portfolio layout', icon: 'monitor', preview: previews.simple, href: 'simple.html', actionLabel: 'Switch to simple view', actionIcon: 'monitor' },
+          { title: 'Simple View', sub: 'Switch to the plain portfolio layout', icon: 'monitor', preview: previews.simple, href: 'simple/index.html', actionLabel: 'Switch to simple view', actionIcon: 'monitor' },
           { title: 'Theme Color', sub: themeLabel, icon: 'palette', preview: previews.theme, action: openThemeOptions, actionLabel: 'Choose color', button: false },
           {
             title: 'Sound Effects', sub: function () { return Sound.enabled ? 'On' : 'Off'; }, icon: 'speaker', preview: previews.sound,

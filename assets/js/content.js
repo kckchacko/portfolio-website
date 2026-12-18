@@ -1,7 +1,7 @@
 /*
  * Portfolio content: the single source of truth for BOTH views.
  *   index.html  -> crossbar (handheld-console style) menu
- *   simple.html -> plain, click-through portfolio
+ *   simple/     -> plain, click-through portfolio
  *
  * Edit this file to update the site.
  */

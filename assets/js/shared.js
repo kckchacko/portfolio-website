@@ -90,16 +90,25 @@
   }
 
   // Attributes for a link: external http(s) links open in a new tab.
-  function linkAttrs(url) {
-    const attrs = 'href="' + esc(url) + '"';
-    return /^https?:/i.test(url) ? attrs + ' target="_blank" rel="noopener"' : attrs;
+  // The site root, worked out from this script's own address (<root>/assets/js/shared.js).
+  // Paths in content.js are relative to the root, so pages in subfolders (simple/)
+  // resolve them through url() instead of using them as-is.
+  const ROOT = document.currentScript ? new URL('../../', document.currentScript.src).href : '';
+  function url(path) {
+    return !path || /^([a-z][a-z0-9+.-]*:|\/|#)/i.test(path) ? path : ROOT + path;
+  }
+
+  // External links (http/https in content.js) open in a new tab; site pages don't.
+  function linkAttrs(path) {
+    const attrs = 'href="' + esc(url(path)) + '"';
+    return /^https?:/i.test(path) ? attrs + ' target="_blank" rel="noopener"' : attrs;
   }
 
   window.Shared = {
     ICONS: ICONS, icon: icon, THEMES: THEMES, store: store,
     getThemeChoice: getThemeChoice, setThemeChoice: setThemeChoice,
     resolveTheme: resolveTheme, applyTheme: applyTheme,
-    esc: esc, linkAttrs: linkAttrs
+    esc: esc, url: url, linkAttrs: linkAttrs
   };
 
   applyTheme(getThemeChoice());

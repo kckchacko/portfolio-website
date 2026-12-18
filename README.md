@@ -6,7 +6,7 @@ This is a website that I will use to display my resume as well as a showcase of 
 | Page | What it is |
 | --- | --- |
 | `index.html` | **Crossbar mode**: a handheld-console style menu. A row of category icons scrolls left/right; each category holds a looping (circular) list of items that scrolls up/down. The selected item's details show automatically in a preview pane beside the menu (a bottom sheet on phones). |
-| `simple.html` | **Simple view**: a plain one-page portfolio (resume, projects, contact) for people who just want to click and read. It opens in dark mode unless the visitor's system is set to light; the sun/moon button in the top bar switches between the two and remembers the choice. |
+| `simple/` | **Simple view**: a plain one-page portfolio (resume, projects, contact) for people who just want to click and read. It opens in dark mode unless the visitor's system is set to light; the sun/moon button in the top bar switches between the two and remembers the choice. Its own address, https://kckchacko.github.io/portfolio-website/simple/, is the one to put on a resume. |
 
 Each page links to the other ("Simple view" / "Crossbar mode").
 
@@ -25,7 +25,7 @@ All text lives in **`assets/js/content.js`**, and both pages are built from it: 
 
 ```
 index.html             crossbar mode
-simple.html            simple view
+simple/index.html      simple view (served at /simple/)
 assets/js/content.js   all portfolio content (edit this)
 assets/js/shared.js    icons, theme colors, helpers used by both pages
 assets/js/xmb.js       crossbar menu: layout, input, preview pane, background waves

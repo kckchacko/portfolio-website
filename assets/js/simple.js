@@ -51,7 +51,7 @@
       '</article>';
   }).join('');
 
-  const headshot = P.headshot ? '<img class="headshot" src="' + esc(P.headshot) + '" alt="Portrait of ' + esc(P.name) + '">' : '';
+  const headshot = P.headshot ? '<img class="headshot" src="' + esc(S.url(P.headshot)) + '" alt="Portrait of ' + esc(P.name) + '">' : '';
 
   document.getElementById('app').innerHTML =
     '<header class="hero" id="top">' +
@@ -59,7 +59,7 @@
         '<a class="brand" href="#top">' + esc(P.name) + '</a>' +
         '<div class="topnav-links">' +
           '<a href="#resume">Resume</a><a href="#projects">Projects</a><a href="#contact">Contact</a>' +
-          '<a class="mode" href="index.html">' + icon('gamepad') + '<span>Crossbar mode</span></a>' +
+          '<a class="mode" href="' + esc(S.url('index.html')) + '">' + icon('gamepad') + '<span>Crossbar mode</span></a>' +
           '<button type="button" class="scheme-toggle" id="scheme-toggle"></button>' +
         '</div>' +
       '</nav>' +
@@ -95,7 +95,7 @@
       '</section>' +
     '</main>' +
     '<footer class="footer"><span>© ' + new Date().getFullYear() + ' ' + esc(P.name) + '</span>' +
-      '<a href="index.html">Try the crossbar mode</a></footer>';
+      '<a href="' + esc(S.url('index.html')) + '">Try the crossbar mode</a></footer>';
 
   // Light/dark toggle (the mode itself lives in scheme.js). It shows the mode you'd switch to.
   const schemeBtn = document.getElementById('scheme-toggle');
