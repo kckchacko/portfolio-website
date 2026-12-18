@@ -8,14 +8,17 @@
   <link rel="stylesheet" href="assets/css/xmb.css">
   <script src="assets/js/shared.js"></script>
 </head>
-<body class="booting" data-mode="menu">
+<body class="booting" data-mode="menu" data-layout="wide">
   <a class="skip-link" href="simple.html">Skip to the simple portfolio</a>
 
   <canvas id="waves" class="waves" aria-hidden="true"></canvas>
 
   <header class="status-bar">
     <span class="status-name" id="status-name"></span>
-    <span class="status-clock" id="clock"><span class="clock-date"></span><span class="clock-time"></span></span>
+    <span class="status-right">
+      <a class="mode-switch" href="simple.html">Simple view</a>
+      <span class="status-clock" id="clock"><span class="clock-date"></span><span class="clock-time"></span></span>
+    </span>
   </header>
 
   <main id="crossbar" class="crossbar" tabindex="-1" aria-label="Portfolio menu">
@@ -23,14 +26,10 @@
     <div class="item-lists" id="item-lists"></div>
   </main>
 
-  <aside id="panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" inert>
-    <div class="panel-inner" tabindex="-1">
-      <button class="panel-back" type="button" id="panel-back"></button>
-      <p class="panel-kicker" id="panel-kicker"></p>
-      <h2 class="panel-title" id="panel-title"></h2>
-      <p class="panel-sub" id="panel-sub"></p>
-      <div class="panel-body" id="panel-body"></div>
-    </div>
+  <!-- Details of the selected item; updates as the selection moves. -->
+  <aside id="preview" class="preview" tabindex="-1" aria-labelledby="pv-title">
+    <button class="preview-back" type="button" id="preview-back"></button>
+    <div class="pv-content" id="pv-content"></div>
   </aside>
 
   <aside id="options" class="options" role="dialog" aria-modal="true" aria-labelledby="options-title" inert>
@@ -42,12 +41,13 @@
     <span class="hints-set" data-for="menu">
       <span class="keys"><kbd>←</kbd><kbd>→</kbd>Category</span>
       <span class="keys"><kbd>↑</kbd><kbd>↓</kbd>Item</span>
-      <span class="keys"><kbd>Enter</kbd>Open</span>
-      <span class="touch">Swipe to browse · Tap to open</span>
+      <span class="keys"><kbd>Enter</kbd><span id="hint-enter">Details</span></span>
+      <span class="touch">Swipe or tap to browse · Tap again to open</span>
     </span>
-    <span class="hints-set" data-for="panel">
+    <span class="hints-set" data-for="preview">
       <span class="keys"><kbd>↑</kbd><kbd>↓</kbd>Scroll</span>
-      <span class="keys"><kbd>Esc</kbd>Back</span>
+      <span class="keys"><kbd>Tab</kbd>Links</span>
+      <span class="keys"><kbd>Esc</kbd>Back to menu</span>
       <span class="touch">Swipe right to go back</span>
     </span>
     <span class="hints-set" data-for="options">
@@ -57,8 +57,6 @@
       <span class="touch">Tap twice to confirm</span>
     </span>
   </footer>
-
-  <a class="mode-switch" href="simple.html">Simple view</a>
 
   <div class="sr-only" id="live" aria-live="polite"></div>
 
