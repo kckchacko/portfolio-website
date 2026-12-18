@@ -3,6 +3,23 @@
 :root {
   --theme-top: #3d8fd9;
   --theme-bottom: #0c2848;
+  --radius: 14px;
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+/* Dark is the default; scheme.js switches <html data-scheme> to "light" when the
+   system or the top-bar toggle asks for it. */
+:root, :root[data-scheme="dark"] {
+  --bg: #111318;
+  --fg: #eceef3;
+  --muted: #a3a8b6;
+  --card: #1a1d24;
+  --line: #2a2e38;
+  --accent: color-mix(in srgb, var(--theme-top) 60%, #fff);
+  --accent-soft: color-mix(in srgb, var(--theme-top) 22%, transparent);
+  color-scheme: dark;
+}
+:root[data-scheme="light"] {
   --bg: #f6f7f9;
   --fg: #1b1d23;
   --muted: #5b606e;
@@ -10,26 +27,14 @@
   --line: #e2e4ea;
   --accent: color-mix(in srgb, var(--theme-top) 70%, #000);
   --accent-soft: color-mix(in srgb, var(--theme-top) 14%, transparent);
-  --radius: 14px;
-  --font: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111318;
-    --fg: #eceef3;
-    --muted: #a3a8b6;
-    --card: #1a1d24;
-    --line: #2a2e38;
-    --accent: color-mix(in srgb, var(--theme-top) 60%, #fff);
-    --accent-soft: color-mix(in srgb, var(--theme-top) 22%, transparent);
-  }
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 16px; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body, .entry, .skill-group, .card, .contact, .chip, .card-icon { transition: background-color .25s, color .25s, border-color .25s; }
+@media (prefers-reduced-motion: reduce) { body, .entry, .skill-group, .card, .contact, .chip, .card-icon { transition: none; } }
 a { color: var(--accent); }
 svg { width: 18px; height: 18px; flex: none; }
 
@@ -55,6 +60,11 @@ svg { width: 18px; height: 18px; flex: none; }
   border: 1px solid rgb(255 255 255 / .45); background: rgb(255 255 255 / .1);
 }
 .topnav-links .mode:hover { background: rgb(255 255 255 / .22); text-decoration: none; }
+.scheme-toggle {
+  display: grid; place-items: center; width: 34px; height: 34px; padding: 0; cursor: pointer;
+  color: #fff; border-radius: 50%; border: 1px solid rgb(255 255 255 / .45); background: rgb(255 255 255 / .1);
+}
+.scheme-toggle:hover { background: rgb(255 255 255 / .22); }
 
 .hero-body { max-width: 960px; margin: 24px auto 0; display: flex; gap: clamp(36px, 5vw, 64px); align-items: center; }
 /* Sized to roughly the height of the intro text beside it. */

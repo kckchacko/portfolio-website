@@ -60,6 +60,7 @@
         '<div class="topnav-links">' +
           '<a href="#resume">Resume</a><a href="#projects">Projects</a><a href="#contact">Contact</a>' +
           '<a class="mode" href="index.html">' + icon('gamepad') + '<span>Crossbar mode</span></a>' +
+          '<button type="button" class="scheme-toggle" id="scheme-toggle"></button>' +
         '</div>' +
       '</nav>' +
       '<div class="hero-body">' + headshot +
@@ -95,4 +96,17 @@
     '</main>' +
     '<footer class="footer"><span>© ' + new Date().getFullYear() + ' ' + esc(P.name) + '</span>' +
       '<a href="index.html">Try the crossbar mode</a></footer>';
+
+  // Light/dark toggle (the mode itself lives in scheme.js). It shows the mode you'd switch to.
+  const schemeBtn = document.getElementById('scheme-toggle');
+  function syncSchemeButton() {
+    const toLight = window.Scheme.current() === 'dark';
+    const label = toLight ? 'Switch to light mode' : 'Switch to dark mode';
+    schemeBtn.innerHTML = icon(toLight ? 'sun' : 'moon');
+    schemeBtn.setAttribute('aria-label', label);
+    schemeBtn.title = label;
+  }
+  schemeBtn.addEventListener('click', function () { window.Scheme.toggle(); });
+  document.addEventListener('schemechange', syncSchemeButton);
+  syncSchemeButton();
 })();

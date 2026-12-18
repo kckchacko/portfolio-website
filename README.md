@@ -6,7 +6,7 @@ This is a website that I will use to display my resume as well as a showcase of 
 | Page | What it is |
 | --- | --- |
 | `index.html` | **Crossbar mode**: a handheld-console style menu. A row of category icons scrolls left/right; each category holds a looping (circular) list of items that scrolls up/down. The selected item's details show automatically in a preview pane beside the menu (a bottom sheet on phones). |
-| `simple.html` | **Simple view**: a plain one-page portfolio (resume, projects, contact) for people who just want to click and read. |
+| `simple.html` | **Simple view**: a plain one-page portfolio (resume, projects, contact) for people who just want to click and read. It opens in dark mode unless the visitor's system is set to light; the sun/moon button in the top bar switches between the two and remembers the choice. |
 
 Each page links to the other ("Simple view" / "Crossbar mode").
 
@@ -30,6 +30,7 @@ assets/js/content.js   all portfolio content (edit this)
 assets/js/shared.js    icons, theme colors, helpers used by both pages
 assets/js/xmb.js       crossbar menu: layout, input, preview pane, background waves
 assets/js/simple.js    renders the simple view
+assets/js/scheme.js    simple view light/dark mode (dark by default, follows the system, toggle overrides)
 assets/css/xmb.css     crossbar styles
 assets/css/simple.css  simple view styles
 assets/images/         headshot
