@@ -72,7 +72,7 @@ body.booting *, body.booting *::before, body.booting *::after { transition: none
 .crossbar {
   position: fixed; inset: 0; z-index: 2; outline: none;
   transition: opacity .3s;
-  animation: boot-in .9s var(--ease) both;
+  animation: boot-in .9s var(--ease) backwards;
 }
 @keyframes boot-in { from { opacity: 0; transform: translateX(24px); } }
 
@@ -162,63 +162,62 @@ body.booting *, body.booting *::before, body.booting *::after { transition: none
 body[data-mode="options"] .crossbar { opacity: .55; }
 
 /* ------------------------------------------------------------ preview pane */
+/* Full-height and borderless, fading in from the left so the waves show
+   through. It is always on and shows whatever item is selected. */
 .preview {
   position: fixed; z-index: 4;
   left: var(--pv-left); top: var(--pv-top);
   width: var(--pv-w); height: var(--pv-h);
   overflow-y: auto; overscroll-behavior: contain;
-  padding: 26px 30px 30px;
-  border-radius: 18px;
-  background: linear-gradient(160deg, rgb(0 0 0 / .2), rgb(0 0 0 / .34));
-  border: 1px solid rgb(255 255 255 / .2);
-  box-shadow: 0 18px 50px rgb(0 0 0 / .22);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  padding: 72px clamp(28px, 4vw, 56px) 110px clamp(64px, 7.5vw, 96px);
+  background: linear-gradient(90deg, rgb(0 0 0 / 0) 0, rgb(0 0 0 / .45) 96px, rgb(0 0 0 / .58) 100%);
   outline: none;
   user-select: text; -webkit-user-select: text;
   touch-action: pan-y;
-  animation: boot-in .9s var(--ease) .1s both;
-  transition: border-color .2s, box-shadow .2s, opacity .3s, height .3s var(--ease);
+  animation: pv-in .7s var(--ease) .1s backwards;
+  transition: opacity .3s, height .3s var(--ease);
 }
-body[data-mode="preview"] .preview {
-  border-color: rgb(255 255 255 / .65);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / .3), 0 0 32px rgb(255 255 255 / .18), 0 18px 50px rgb(0 0 0 / .28);
-}
+@keyframes pv-in { from { opacity: 0; transform: translateX(48px); } }
 body[data-mode="options"] .preview { opacity: .55; }
-.preview.has-more {
-  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 64px), transparent);
-  mask-image: linear-gradient(180deg, #000 calc(100% - 64px), transparent);
-}
 
-.pv-content { transition: opacity .22s ease, transform .22s var(--ease); }
-.pv-content.is-entering { opacity: 0; transform: translateY(8px); transition: none; }
+.pv-content { max-width: 640px; transition: opacity .22s ease, transform .22s var(--ease); }
+.pv-content.is-entering { opacity: 0; transform: translateX(14px); transition: none; }
 
+/* The Back button keeps its space when hidden, so content doesn't jump. */
 .preview-back {
-  display: none; align-items: center; gap: 6px;
-  margin: 0 0 18px -6px; padding: 5px 12px 5px 6px;
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 0 0 28px -6px; padding: 6px 12px 6px 6px;
   font: inherit; font-size: 14px; color: #fff;
   background: rgb(255 255 255 / .12);
   border: 1px solid rgb(255 255 255 / .3); border-radius: 999px;
   cursor: pointer;
+  visibility: hidden;
 }
 .preview-back svg { width: 18px; height: 18px; }
 .preview-back:hover, .preview-back:focus-visible { background: rgb(255 255 255 / .22); }
-body[data-mode="preview"] .preview-back { display: inline-flex; }
+body[data-mode="preview"] .preview-back { visibility: visible; }
+
+/* Moving into the preview collapses the menu down to the selection. */
+body[data-layout="wide"] .crossbar { transition: opacity .3s, transform .45s var(--ease); }
+body[data-layout="wide"][data-mode="preview"] .crossbar { transform: translateX(-4vw); }
+body[data-layout="wide"][data-mode="preview"] .cat:not(.is-active),
+body[data-layout="wide"][data-mode="preview"] .item:not(.is-selected) { opacity: 0 !important; pointer-events: none; }
+body[data-layout="wide"][data-mode="preview"] .item-sub { opacity: 0 !important; max-height: 0; margin: 0; }
 
 .pv-kicker { margin: 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
-.pv-title { margin: 6px 0 4px; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; font-weight: 600; letter-spacing: .01em; text-shadow: var(--glow); }
-.pv-sub { margin: 0 0 18px; font-size: 15px; opacity: .85; }
+.pv-title { margin: 6px 0 4px; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; font-weight: 600; letter-spacing: .01em; text-shadow: var(--glow); }
+.pv-sub { margin: 0 0 24px; font-size: 16px; opacity: .85; }
 
-.pv-body { font-size: 15.5px; line-height: 1.65; }
-.pv-body p { margin: 0 0 12px; opacity: .95; }
-.pv-body h3 { margin: 22px 0 10px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; font-weight: 600; }
-.pv-body ul { margin: 0 0 12px; padding-left: 20px; }
+.pv-body { font-size: 16px; line-height: 1.65; }
+.pv-body p { margin: 0 0 14px; opacity: .95; }
+.pv-body h3 { margin: 26px 0 10px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; font-weight: 600; }
+.pv-body ul { margin: 0 0 14px; padding-left: 20px; }
 .pv-body li { margin-bottom: 6px; }
 .pv-body li::marker { color: rgb(255 255 255 / .6); }
 
-.pv-hero { display: flex; gap: 20px; align-items: flex-start; }
+.pv-hero { display: flex; gap: 24px; align-items: flex-start; }
 .headshot {
-  flex: none; width: 104px; height: 104px; border-radius: 50%; object-fit: cover;
+  flex: none; width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
   border: 2px solid rgb(255 255 255 / .7);
   box-shadow: 0 0 24px rgb(255 255 255 / .25);
 }
@@ -229,7 +228,7 @@ body[data-mode="preview"] .preview-back { display: inline-flex; }
   background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .28);
 }
 
-.pv-links, .pv-action { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.pv-links, .pv-action { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 9px 16px; border-radius: 999px;
@@ -344,22 +343,27 @@ body[data-layout="narrow"] .item-title { font-size: 15px; }
 body[data-layout="narrow"] .item.is-selected .item-title { font-size: 17px; }
 body[data-layout="narrow"] .cat-label { font-size: 13px; }
 body[data-layout="narrow"] .hints { display: none; }
+/* Same borderless look, fading in from the top. Tapping it expands it to
+   the whole screen, like the desktop panel. */
 body[data-layout="narrow"] .preview {
   left: 0; right: 0; bottom: 0; top: auto;
   width: auto; height: var(--pv-h);
-  padding: 18px 20px 28px;
-  border-radius: 20px 20px 0 0; border-bottom: 0;
-  background: linear-gradient(180deg, rgb(0 0 0 / .34), rgb(0 0 0 / .5));
+  padding: 40px 22px 32px;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0) 0, rgb(0 0 0 / .45) 64px, rgb(0 0 0 / .6) 100%);
 }
 body[data-layout="narrow"] .preview::before {
-  content: ""; display: block; width: 40px; height: 4px; margin: -8px auto 12px;
-  border-radius: 2px; background: rgb(255 255 255 / .4);
+  content: ""; position: absolute; top: 18px; left: 50%; width: 40px; height: 4px; margin-left: -20px;
+  border-radius: 2px; background: rgb(255 255 255 / .45);
 }
-body[data-layout="narrow"][data-mode="preview"] .preview { height: calc(100% - 44px); }
-body[data-layout="narrow"][data-mode="preview"] .crossbar { opacity: .35; }
-body[data-layout="narrow"] .pv-title { font-size: 24px; }
-body[data-layout="narrow"] .pv-hero { flex-direction: column; gap: 14px; }
-body[data-layout="narrow"] .headshot { width: 84px; height: 84px; }
+body[data-layout="narrow"] .preview-back { display: none; }
+body[data-layout="narrow"][data-mode="preview"] .preview-back { display: inline-flex; }
+body[data-layout="narrow"][data-mode="preview"] .preview { height: 100%; padding-top: 64px; background: rgb(0 0 0 / .62); }
+body[data-layout="narrow"][data-mode="preview"] .preview::before { display: none; }
+body[data-layout="narrow"][data-mode="preview"] .crossbar,
+body[data-layout="narrow"][data-mode="preview"] .status-bar { opacity: 0; pointer-events: none; }
+body[data-layout="narrow"] .pv-title { font-size: 26px; }
+body[data-layout="narrow"] .pv-hero { flex-direction: column; gap: 16px; }
+body[data-layout="narrow"] .headshot { width: 96px; height: 96px; }
 
 @media (prefers-reduced-motion: reduce) {
   :root { --dur: 1ms; transition: none; }
