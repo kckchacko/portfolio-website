@@ -29,39 +29,47 @@ window.PORTFOLIO = {
     // A "Download Resume" item/button only appears once this is set.
     pdf: "",
 
+    // One entry per employer, with each role you held there under `positions`, newest first.
+    // (A single-role entry can also be written flat: { role, org, dates, location, bullets }.)
     experience: [
       {
-        role: "Data Curation Engineer",
         org: "Apple Inc. (via Ryzen Solutions)",
-        dates: "Aug 2025 – Present",
         location: "Cupertino, CA",
-        bullets: [
-          "Built and maintained scalable ETL pipelines and data-quality metrics in Python, Airflow, and Pandas.",
-          "Validated daily high-frequency sensor ingests via Python scripts, flagging data anomalies.",
-          "Integrated automated model-evaluation checks and test coverage into CI/CD pipelines using Git and Docker.",
-          "Ran manual and automated curation workflows in Python and SQL to improve ML training data."
+        positions: [
+          {
+            role: "Data Curation Engineer",
+            dates: "Aug 2025 – Present",
+            bullets: [
+              "Built and maintained scalable ETL pipelines and data-quality metrics in Python, Airflow, and Pandas.",
+              "Validated daily high-frequency sensor ingests via Python scripts, flagging data anomalies.",
+              "Integrated automated model-evaluation checks and test coverage into CI/CD pipelines using Git and Docker.",
+              "Ran manual and automated curation workflows in Python and SQL to improve ML training data."
+            ]
+          },
+          {
+            role: "Data Curation Engineer",
+            dates: "Feb 2023 – Aug 2024",
+            bullets: [
+              "Automated data ingestion, processing, and annotation with data scientists and lab staff.",
+              "Ran comparative analysis of ML feature performance on curated datasets to improve model quality.",
+              "Developed manual test plans to gather data and validate quality of released products."
+            ]
+          }
         ]
       },
       {
-        role: "Data Curation Engineer",
-        org: "Apple Inc. (via Ryzen Solutions)",
-        dates: "Feb 2023 – Aug 2024",
-        location: "Cupertino, CA",
-        bullets: [
-          "Automated data ingestion, processing, and annotation with data scientists and lab staff.",
-          "Ran comparative analysis of ML feature performance on curated datasets to improve model quality.",
-          "Developed manual test plans to gather data and validate quality of released products."
-        ]
-      },
-      {
-        role: "Data Analyst Intern",
         org: "Westside Analytics",
-        dates: "Sep 2021 – May 2022",
         location: "Santa Monica, CA",
-        bullets: [
-          "Built data scrapers to aggregate corporate social-media data with Beautiful Soup.",
-          "Built Django dashboards with a senior analyst to visualize and analyze data.",
-          "Optimized data cleaning and processing through Python scripting."
+        positions: [
+          {
+            role: "Data Analyst Intern",
+            dates: "Sep 2021 – May 2022",
+            bullets: [
+              "Built data scrapers to aggregate corporate social-media data with Beautiful Soup.",
+              "Built Django dashboards with a senior analyst to visualize and analyze data.",
+              "Optimized data cleaning and processing through Python scripting."
+            ]
+          }
         ]
       }
     ],

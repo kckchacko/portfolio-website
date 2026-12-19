@@ -99,7 +99,12 @@
       return { kicker: 'Profile', title: 'Contact', sub: 'The best ways to reach me', body: buttons(P.links) };
     },
     job: function (j) {
-      return { kicker: 'Resume · Experience', title: j.role, sub: joinDots([j.org, j.dates, j.location]), body: bullets(j.bullets) };
+      return {
+        kicker: 'Resume · Experience', title: j.org, sub: j.location || '',
+        body: S.positions(j).map(function (p) {
+          return '<div class="pv-pos"><div class="pv-pos-head"><b>' + esc(p.role) + '</b><span>' + esc(p.dates) + '</span></div>' + bullets(p.bullets) + '</div>';
+        }).join('')
+      };
     },
     school: function (e) {
       return { kicker: 'Resume · Education', title: e.degree, sub: joinDots([e.school, e.dates, e.location]), body: bullets(e.details) };
@@ -174,7 +179,8 @@
       });
     }
     P.resume.experience.forEach(function (j) {
-      resumeItems.push({ title: j.role, sub: joinDots([j.org, j.dates]), icon: 'briefcase', preview: function () { return previews.job(j); } });
+      const latest = S.positions(j)[0];
+      resumeItems.push({ title: j.org, sub: joinDots([latest.role, latest.dates]), icon: 'briefcase', preview: function () { return previews.job(j); } });
     });
     P.resume.education.forEach(function (e) {
       resumeItems.push({ title: e.degree, sub: joinDots([e.school, e.dates]), icon: 'cap', preview: function () { return previews.school(e); } });

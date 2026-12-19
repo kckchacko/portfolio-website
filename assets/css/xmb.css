@@ -214,6 +214,11 @@ body[data-layout="wide"][data-mode="preview"] .item-sub { opacity: 0 !important;
 .pv-body ul { margin: 0 0 14px; padding-left: 20px; }
 .pv-body li { margin-bottom: 6px; }
 .pv-body li::marker { color: rgb(255 255 255 / .6); }
+/* Experience: each role at the same employer is its own block, as on the printed resume. */
+.pv-pos + .pv-pos { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / .18); }
+.pv-pos-head { display: flex; justify-content: space-between; align-items: baseline; gap: 2px 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.pv-pos-head b { font-size: 18px; font-weight: 600; }
+.pv-pos-head span { font-size: 14px; opacity: .75; white-space: nowrap; }
 
 .pv-hero { display: flex; gap: 24px; align-items: flex-start; }
 .headshot {

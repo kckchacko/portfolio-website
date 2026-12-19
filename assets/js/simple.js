@@ -19,11 +19,16 @@
 
   const pdfButton = P.resume.pdf ? linkButton({ label: 'Download PDF', url: P.resume.pdf, icon: 'download' }, 'primary') : '';
 
+  // One card per employer, with each role as its own block (as on the printed resume).
   const experience = P.resume.experience.map(function (j) {
     return '<article class="entry">' +
-      '<div class="entry-head"><h4>' + esc(j.role) + ' <span class="at">' + esc(j.org) + '</span></h4>' +
-      '<span class="meta">' + esc(joinDots([j.dates, j.location])) + '</span></div>' +
-      bullets(j.bullets) + '</article>';
+      '<div class="entry-head"><h4>' + esc(j.org) + '</h4>' +
+      (j.location ? '<span class="meta">' + esc(j.location) + '</span>' : '') + '</div>' +
+      S.positions(j).map(function (p) {
+        return '<div class="position"><div class="position-head"><span class="position-role">' + esc(p.role) + '</span>' +
+          '<span class="meta">' + esc(p.dates) + '</span></div>' + bullets(p.bullets) + '</div>';
+      }).join('') +
+      '</article>';
   }).join('');
 
   const education = P.resume.education.map(function (e) {

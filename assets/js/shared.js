@@ -98,6 +98,11 @@
     return !path || /^([a-z][a-z0-9+.-]*:|\/|#)/i.test(path) ? path : ROOT + path;
   }
 
+  // An experience entry's roles, newest first. A flat { role, dates, bullets } entry counts as one role.
+  function positions(job) {
+    return job.positions && job.positions.length ? job.positions : [{ role: job.role, dates: job.dates, bullets: job.bullets }];
+  }
+
   // External links (http/https in content.js) open in a new tab; site pages don't.
   function linkAttrs(path) {
     const attrs = 'href="' + esc(url(path)) + '"';
@@ -108,7 +113,7 @@
     ICONS: ICONS, icon: icon, THEMES: THEMES, store: store,
     getThemeChoice: getThemeChoice, setThemeChoice: setThemeChoice,
     resolveTheme: resolveTheme, applyTheme: applyTheme,
-    esc: esc, url: url, linkAttrs: linkAttrs
+    esc: esc, url: url, linkAttrs: linkAttrs, positions: positions
   };
 
   applyTheme(getThemeChoice());
